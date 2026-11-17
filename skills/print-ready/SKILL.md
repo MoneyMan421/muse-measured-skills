@@ -1,16 +1,17 @@
 ---
 name: print-ready
-description: Use when preparing AI art for print-on-demand — tees, mugs, stickers, canvas, phone cases — and you need measured rules for upscaling, DPI, CMYK colour shift and text legibility at real physical sizes. Applies Print-Ready AI's first-party test results (gate + T1–T8 measured; T9–T10 not yet measured, and the skill says so where they would apply).
+description: Use when preparing AI art for print-on-demand — tees, mugs, stickers, canvas, phone cases, patterns, oversize masters — and you need measured rules for upscaling, DPI, CMYK colour shift, text legibility and tile seams at real physical sizes. Applies Print-Ready AI's complete first-party test battery (procedural gate + T1–T10, final audit Edition v15).
 ---
 
 # Print-Ready AI — print rules, measured at physical size
 
 Distilled from **Print-Ready AI** by Collin (Measured Guides), read at
-Edition v12. Every figure traces to a test record in the guide's §6.
-Scope: procedural gate complete (PG1, PG2, PG4 PASS; PG3 failed on OCR and
-remediated to PASS with a certified vision-model referee); T1–T8 measured.
-T9 (patterns at print size) and T10 (oversize masters) are designed but
-**not yet measured** — this skill gives no rule for them.
+Edition v15. Every figure traces to a test record in the guide's §6.
+Scope: the programme is **complete** — procedural gate (PG1, PG2, PG4
+PASS; PG3 failed on OCR and remediated to PASS with a certified
+vision-model referee) plus all ten tests T1–T10 measured, and a final
+top-to-bottom audit (638 items: 635 match, 3 framing fixes, no verdict
+changed).
 
 ## The rules that survive (each names its test)
 
@@ -29,6 +30,14 @@ T9 (patterns at print size) and T10 (oversize masters) are designed but
    sharpness is redrawn detail. T7 adds: ESRGAN's invention concentrates
    at file edges at **2.119× the face rate** — exactly where a gallery
    wrap's outer band lives; Lanczos reads 0.000000 in band and face alike.
+   Programme-final (T10, oversize masters): Lanczos is defensible to
+   **×7.45** — 0.0/MP on all 8 oversize arms, so a 1,024 px master
+   reaches the 7,632 px all-product width with zero measured invented
+   detail (the file is bigger; the detail is still the source's —
+   Lanczos adds no resolution). Real-ESRGAN stays ×1, hardened at
+   oversize: its single-pass rates at 6,500 / 7,632 px read 0.25–32×
+   its own ×4 rate depending on resize direction and content — never
+   defensible in either direction.
 4. **Judge upscales at physical print size**, never at 100% on screen (T1
    protocol; screen inspection mis-ranks print outcomes).
 5. **Keep neons and saturated cyans out of print-critical colour** (PG2,
@@ -78,16 +87,35 @@ T9 (patterns at print size) and T10 (oversize masters) are designed but
     canvas's 2.119×) and, on detailed designs, beside the camera cutout
     (2.282×, the test's only EDGE FAILS reading). Keep invention-sensitive
     detail — faces, logos, fine text — away from the cutout block, or use
-    Lanczos, which invents 0.0/MP everywhere.
+    Lanczos (verified 0.0/MP on T8's planted centre region, and 0.0/MP
+    programme-wide on T1/T7's arms).
+11. **"Seamless" is a prompt word, not a property** (T9). Of three AI
+    tiles sold as seamless, two were NOT SEAMLESS at print size and the
+    third TILES WITH COSTS. Botanical: seam FAILS at both DPIs (wrap
+    ratio 31.78; horizontal seam colour jump ΔE 20.45 — doubled flowers
+    at the join). Geometric: its period genuinely closes (0.975
+    correlation) but the edges don't meet (wrap 22.17) — pure edge
+    mismatch. Damask: period true to 0.06%, seam findable on inspection
+    (wrap 2.17, ΔE excess 1.55). No DPI and no pipeline repairs a broken
+    wrap — ESRGAN's seam measured slightly worse than Lanczos — and
+    150 DPI hides seams slightly better than 300 on every design (the
+    softer resample forgives the join, worth under 1 ΔE). Never sell a
+    tile as seamless on the generator's word: tile it 3×3, inspect the
+    joins at print size, and heal the wrap at the tile (offset-and-heal)
+    — the fix is construction, not settings. Motif counts cannot drift
+    in a self-tiled digital field (translation-invariant, provably 0);
+    the real count hazard is edge fragmentation — tiles here carried
+    3–6 edge fragments, so a motif count taken from the tile file
+    overcounts by the fragment number.
 
 ## Tool
 
-ProofBench `tools/print_check.py` applies rules 2, 3, 7, 8, 9 and 10 to a
-file and a print spec, and answers **unmeasured** where no test applies.
+ProofBench `tools/print_check.py` applies rules 2, 3, 7, 8, 9, 10 and 11
+to a file and a print spec, and answers **unmeasured** where no test
+applies.
 
 ## Source
 
 *Print-Ready AI* — Collin, Measured Guides. Programme status at the
-reading (Edition v12): Tier 1 (T1–T5) plus T6 stickers, T7 canvas and
-T8 phone cases measured; T9–T10 pending. The skill updates as the
-programme completes.
+reading (Edition v15): **complete** — gate plus T1–T10 all measured and
+audited (638 items: 635 match, 3 framing fixes, no verdict changed).

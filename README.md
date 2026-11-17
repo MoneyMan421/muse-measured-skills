@@ -23,7 +23,7 @@ a guide measured a number, the skill carries the number.
 | `muse-media` | Muse Media Guide ($39) | Generating images and video with Muse itself — measured capabilities and limits |
 | `same-character` | The Same Character ($39) | Keeping one character's identity across generated images, techniques ranked by measured identity |
 | `ai-product-photos` | AI Product Photos, Measured ($39) | Seller-grade product photos: fidelity axes, label-text CER, colour ΔE, generations-to-first-pass |
-| `print-ready` | Print-Ready AI ($39) | Print-on-demand rules measured at physical size: upscaling, DPI, CMYK shift, legibility — scoped to the programme's completed tests (gate + T1–T8) |
+| `print-ready` | Print-Ready AI ($39) | Print-on-demand rules measured at physical size: upscaling, DPI, CMYK shift, legibility, tile seams — the guide's complete battery (gate + T1–T10) |
 | `ai-image-generation` | AI Image Generation Guide ($29) | How image generation works (diffusion math) and how to control it in practice |
 | `ai-video-generation` | AI Video Generation Guide ($39) | Video generation math, conditioning, temporal consistency, and practical control |
 | `ai-audio-generation` | AI Audio Generation Guide ($39) | Audio generation with measured tempo, loudness, intelligibility and voice-similarity rules |
@@ -31,9 +31,9 @@ a guide measured a number, the skill carries the number.
 | `3d-animation` | 3D Animation Reference Guide ($39) | Animation math, the 12 principles in 3D, and the measurement discipline for motion |
 | `iconix` | Iconix Brand Reference Guide | Icon design in the gold-baroque / Diamond Mastery system, with store publishing rules |
 
-The `print-ready` skill ships scoped to the Print-Ready AI programme's
-completed tests (procedural gate + T1–T8, read at the guide's Edition v12)
-and updates as the remaining tests (T9–T10) complete.
+The `print-ready` skill covers Print-Ready AI's **complete** battery
+(procedural gate + T1–T10, read at the guide's Edition v15, final audit:
+638 items, 635 match, no verdict changed).
 
 ### ProofBench (`tools/`)
 
@@ -41,7 +41,7 @@ Runnable checkers that apply the guides' measured rules to your own files:
 
 | Tool | Guide | What it checks |
 |---|---|---|
-| `tools/print_check.py` | Print-Ready AI | Effective DPI at print size, text-legibility floors by viewing distance, defensible upscale factors, mug-wrap safe zone, phone-case checks (25 cm text floor, ESRGAN edge/cutout invention) |
+| `tools/print_check.py` | Print-Ready AI | Effective DPI at print size, text-legibility floors by viewing distance, defensible upscale factors (incl. oversize masters), mug-wrap safe zone, phone-case checks (25 cm text floor, ESRGAN edge/cutout invention), pattern-tile seam check (T9 bands) |
 | `tools/icon_slice.py` | Iconix | Slices an icon sheet (e.g. 3×4) into named individual PNGs, with optional platform-size exports |
 
 Run the tests with `.venv/bin/python -m pytest tests/` after
