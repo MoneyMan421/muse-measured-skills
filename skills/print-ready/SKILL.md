@@ -1,15 +1,15 @@
 ---
 name: print-ready
-description: Use when preparing AI art for print-on-demand — tees, mugs, stickers, canvas — and you need measured rules for upscaling, DPI, CMYK colour shift and text legibility at real physical sizes. Applies Print-Ready AI's first-party test results (gate + T1–T7 measured; T8–T10 not yet measured, and the skill says so where they would apply).
+description: Use when preparing AI art for print-on-demand — tees, mugs, stickers, canvas, phone cases — and you need measured rules for upscaling, DPI, CMYK colour shift and text legibility at real physical sizes. Applies Print-Ready AI's first-party test results (gate + T1–T8 measured; T9–T10 not yet measured, and the skill says so where they would apply).
 ---
 
 # Print-Ready AI — print rules, measured at physical size
 
 Distilled from **Print-Ready AI** by Collin (Measured Guides), read at
-Edition v11. Every figure traces to a test record in the guide's §6.
+Edition v12. Every figure traces to a test record in the guide's §6.
 Scope: procedural gate complete (PG1, PG2, PG4 PASS; PG3 failed on OCR and
-remediated to PASS with a certified vision-model referee); T1–T7 measured.
-T8 (phone cases), T9 (patterns), T10 (oversize masters) are designed but
+remediated to PASS with a certified vision-model referee); T1–T8 measured.
+T9 (patterns at print size) and T10 (oversize masters) are designed but
 **not yet measured** — this skill gives no rule for them.
 
 ## The rules that survive (each names its test)
@@ -62,14 +62,32 @@ T8 (phone cases), T9 (patterns), T10 (oversize masters) are designed but
    follows |cos θ| exactly; the **round-safe zone is the central 26 mm** —
    keep text off the edges and resolution stops mattering. Colour on mugs
    is the coated-press story again (median ΔE 2.02; pure green worst).
+10. **Phone cases skip the ladder too — and 25 cm viewing changes
+    nothing** (T8; overall verdict: pays a reduced cost, and the cost is
+    ESRGAN's, not the case's). Generate at ~1,000 px wide and fill the
+    1,300×2,900 template; the 300 DPI print never asks for more than the
+    source holds. Fine detail survives the round trip in every zone —
+    centre, file edge and camera-cutout-adjacent alike (planted crossings
+    ≥ 5.0 lp/mm for DIRECT, Lanczos and ESRGAN; zones track within
+    ±0.06). Case text reads at CER 0.0000 down to 1.255 mm cap height at
+    the 25 cm condition (floor ≤ 1.255 mm, left-censored). Colour is the
+    standard coated bill again (anchor median ΔE 2.02; design patches
+    median 1.76) — deep navy-teal is the mover (ΔE 3.27–4.45); muted
+    palettes barely move. The one cost: ESRGAN's invented detail gathers
+    at the file edge (planted 1.115× the centre rate — far weaker than
+    canvas's 2.119×) and, on detailed designs, beside the camera cutout
+    (2.282×, the test's only EDGE FAILS reading). Keep invention-sensitive
+    detail — faces, logos, fine text — away from the cutout block, or use
+    Lanczos, which invents 0.0/MP everywhere.
 
 ## Tool
 
-ProofBench `tools/print_check.py` applies rules 2, 3, 7, 8 and 9 to a
+ProofBench `tools/print_check.py` applies rules 2, 3, 7, 8, 9 and 10 to a
 file and a print spec, and answers **unmeasured** where no test applies.
 
 ## Source
 
 *Print-Ready AI* — Collin, Measured Guides. Programme status at the
-reading: Tier 1 (T1–T5) plus T6 stickers and T7 canvas measured; T8–T10
-pending. The skill updates as the programme completes.
+reading (Edition v12): Tier 1 (T1–T5) plus T6 stickers, T7 canvas and
+T8 phone cases measured; T9–T10 pending. The skill updates as the
+programme completes.

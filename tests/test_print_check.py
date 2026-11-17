@@ -54,3 +54,23 @@ def test_check_combines():
     assert out["dpi_verdict"] == pc.PASS
     kinds = {c["check"] for c in out["checks"]}
     assert kinds == {"text_legibility", "upscale", "mug_safe_zone"}
+
+
+def test_case_text_verdict():
+    assert pc.case_text_verdict(1.255)[0] == pc.PASS
+    assert pc.case_text_verdict(6.554)[0] == pc.PASS
+    assert pc.case_text_verdict(1.0)[0] == pc.UNMEASURED
+
+
+def test_case_edge_verdict():
+    assert pc.case_edge_verdict("lanczos")[0] == pc.PASS
+    assert pc.case_edge_verdict("real-esrgan")[0] == pc.COST
+    assert pc.case_edge_verdict("topaz")[0] == pc.UNMEASURED
+
+
+def test_check_case_combines():
+    out = pc.check(1004, 2240, 70, 156, text_mm=1.3,
+                   upscale="real-esrgan:4", case=True)
+    kinds = {c["check"]: c["verdict"] for c in out["checks"]}
+    assert kinds["case_text_25cm"] == pc.PASS
+    assert kinds["case_edge_invention"] == pc.COST

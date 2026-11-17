@@ -3,13 +3,13 @@
 
 Verdicts come from the guide's first-party tests (Print-Ready AI, §6):
   T1 upscale ladder · T2 150 vs 300 DPI · T4 legibility at physical size
-  T5 mug wrap · PG3 legibility floor (vision referee)
+  T5 mug wrap · T8 phone cases · PG3 legibility floor (vision referee)
 Where no test covers a case, the verdict is UNMEASURED — never a guess.
 
 Usage:
   python tools/print_check.py IMAGE --print-width-mm 210 --print-height-mm 297 \
       --distance-m 1 [--text-mm 2.5] [--reversed] [--upscale lanczos:4] \
-      [--mug-offset-mm 10] [--json]
+      [--mug-offset-mm 10] [--case] [--json]
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ PT_TO_MM = 0.3528
 PASS = "PASS"
 FAIL = "FAIL"
 PARTIAL = "PARTIAL"
+COST = "COST"
 UNMEASURED = "UNMEASURED"
 NOT_DEFENSIBLE = "NOT DEFENSIBLE"
 
@@ -96,10 +97,36 @@ def mug_verdict(offset_from_centre_mm: float) -> tuple[str, str]:
     return FAIL, "Text sits outside the central 26 mm round-safe zone (T5); lines straddling the silhouette edges fail by occlusion."
 
 
+def case_text_verdict(height_mm: float) -> tuple[str, str]:
+    """T8 R2: at the 25 cm hand-held condition, case text read CER 0.0000
+    through both pipelines down to the smallest line on the design,
+    1.255 mm cap height — the floor is <= 1.255 mm, left-censored."""
+    if height_mm >= 1.255:
+        return PASS, f"Case text {height_mm:.3f} mm at 25 cm: at/above T8's smallest measured line (1.255 mm, CER 0.0000 through both pipelines)."
+    return UNMEASURED, f"Case text {height_mm:.3f} mm is below T8's smallest measured line (1.255 mm)."
+
+
+def case_edge_verdict(method: str) -> tuple[str, str]:
+    """T8 R4: ESRGAN's invented detail gathers at a case file's edge
+    (planted 1.115x the centre rate) and beside the camera cutout on
+    detailed designs (2.282x — the test's only EDGE FAILS reading).
+    Lanczos invents 0.0/MP everywhere."""
+    m = method.strip().lower().replace("_", "-")
+    if m in ("lanczos", "lanczos3"):
+        return PASS, "Lanczos on a case file: 0.0 invented detail/MP everywhere, cutout included (T8 R4)."
+    if m in ("real-esrgan", "realesrgan", "esrgan"):
+        return COST, (
+            "Real-ESRGAN on a case file pays the edge cost (T8 R4): planted edge invention 1.115x the centre rate, "
+            "and 2.282x beside the camera cutout on a detailed design (EDGE FAILS band). "
+            "Keep faces, logos and fine text away from the cutout block, or use Lanczos."
+        )
+    return UNMEASURED, f"Upscale method '{method}' was not in T8's pipelines."
+
+
 def check(px_w: int, px_h: int, print_w_mm: float, print_h_mm: float,
           distance_m: float = 1.0, text_mm: float | None = None,
           reversed_text: bool = False, upscale: str | None = None,
-          mug_offset_mm: float | None = None) -> dict:
+          mug_offset_mm: float | None = None, case: bool = False) -> dict:
     dpi_x = effective_dpi(px_w, print_w_mm / 25.4)
     dpi_y = effective_dpi(px_h, print_h_mm / 25.4)
     dpi = min(dpi_x, dpi_y)
@@ -120,6 +147,13 @@ def check(px_w: int, px_h: int, print_w_mm: float, print_h_mm: float,
     if mug_offset_mm is not None:
         v, why = mug_verdict(mug_offset_mm)
         out["checks"].append({"check": "mug_safe_zone", "verdict": v, "note": why})
+    if case and text_mm is not None:
+        v, why = case_text_verdict(text_mm)
+        out["checks"].append({"check": "case_text_25cm", "verdict": v, "note": why})
+    if case and upscale:
+        method = upscale.partition(":")[0]
+        v, why = case_edge_verdict(method)
+        out["checks"].append({"check": "case_edge_invention", "verdict": v, "note": why})
     return out
 
 
@@ -133,6 +167,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--reversed", action="store_true", help="smallest text is reversed (light on dark)")
     ap.add_argument("--upscale", default=None, help="e.g. lanczos:4 or real-esrgan:2")
     ap.add_argument("--mug-offset-mm", type=float, default=None, help="text offset from wrap centre, mm (T5 check)")
+    ap.add_argument("--case", action="store_true", help="phone-case checks (T8): text at 25 cm, ESRGAN edge/cutout invention")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
@@ -141,7 +176,7 @@ def main(argv: list[str]) -> int:
         px_w, px_h = im.size
     result = check(px_w, px_h, args.print_width_mm, args.print_height_mm,
                    args.distance_m, args.text_mm, args.reversed,
-                   args.upscale, args.mug_offset_mm)
+                   args.upscale, args.mug_offset_mm, args.case)
     result["image"] = args.image
     result["pixels"] = [px_w, px_h]
     if args.json:
