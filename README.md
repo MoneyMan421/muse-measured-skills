@@ -1,0 +1,73 @@
+# Measured Skills — the guides as agent skills
+
+**By Collin** · Part of the Measured Guides library
+
+This repository turns the Measured Guides into **agent skills**: modular
+`SKILL.md` packs that teach an AI coding or media agent (Claude Code, Cursor,
+Codex, Muse and compatible tools) to work by methods that were *tested and
+measured*, not guessed.
+
+Every skill here is distilled from a published guide whose claims were
+verified experimentally — prompt ablations with scored deltas, camera moves
+classified frame by frame, print rules measured at true physical sizes. Where
+a guide measured a number, the skill carries the number.
+
+## What's inside
+
+### Skills (`skills/`)
+
+| Skill | Source guide | What it does |
+|---|---|---|
+| `which-words-work` | Which Words Work ($29) | Prompt wording that measurably changes image/video output — and the booster words that do nothing |
+| `which-moves-work` | Which Moves Work ($39) | Camera-movement words in AI video: what each term actually delivers, measured from frames |
+| `muse-media` | Muse Media Guide ($39) | Generating images and video with Muse itself — measured capabilities and limits |
+| `same-character` | The Same Character ($39) | Keeping one character's identity across generated images, techniques ranked by measured identity |
+| `ai-product-photos` | AI Product Photos, Measured ($39) | Seller-grade product photos: fidelity axes, label-text CER, colour ΔE, generations-to-first-pass |
+| `print-ready` | Print-Ready AI ($39) | Print-on-demand rules measured at physical size: upscaling, DPI, CMYK shift, legibility — scoped to the programme's completed tests (gate + T1–T7) |
+| `ai-image-generation` | AI Image Generation Guide ($29) | How image generation works (diffusion math) and how to control it in practice |
+| `ai-video-generation` | AI Video Generation Guide ($39) | Video generation math, conditioning, temporal consistency, and practical control |
+| `ai-audio-generation` | AI Audio Generation Guide ($39) | Audio generation with measured tempo, loudness, intelligibility and voice-similarity rules |
+| `3d-effects` | 3D Effects Reference Guide ($29) | The mathematics of 3D effects and light for icon and 3D-look art |
+| `3d-animation` | 3D Animation Reference Guide ($39) | Animation math, the 12 principles in 3D, and the measurement discipline for motion |
+| `iconix` | Iconix Brand Reference Guide | Icon design in the gold-baroque / Diamond Mastery system, with store publishing rules |
+
+The `print-ready` skill ships scoped to the Print-Ready AI programme's
+completed tests (procedural gate + T1–T7, read at the guide's Edition v11)
+and updates as the remaining tests (T8–T10) complete.
+
+### ProofBench (`tools/`)
+
+Runnable checkers that apply the guides' measured rules to your own files:
+
+| Tool | Guide | What it checks |
+|---|---|---|
+| `tools/print_check.py` | Print-Ready AI | Effective DPI at print size, text-legibility floors by viewing distance, defensible upscale factors, mug-wrap safe zone |
+| `tools/icon_slice.py` | Iconix | Slices an icon sheet (e.g. 3×4) into named individual PNGs, with optional platform-size exports |
+
+Run the tests with `.venv/bin/python -m pytest tests/` after
+`python3 -m venv .venv && .venv/bin/pip install pillow pytest`.
+
+## Installing the skills
+
+With the skills CLI (works for Claude Code, Cursor, Codex and others):
+
+```shell
+npx skills add <this-repo>
+```
+
+Or copy any `skills/<name>/` folder into your agent's skills directory.
+Each skill is self-contained.
+
+## License
+
+Commercial license — see `LICENSE.md`. One purchase covers one person's use
+across their own machines and agents. Updates are delivered through this
+repository for as long as it is maintained; new guides join the pack as they
+complete.
+
+## The guides
+
+The full guides — complete methods, evidence and records — are sold
+separately on Gumroad (search "Measured Guides" by Collin) and are **not**
+included in this repository. The skills distill each guide's working method;
+the guides remain the full record.
