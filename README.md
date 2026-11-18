@@ -47,6 +47,13 @@ Runnable checkers that apply the guides' measured rules to your own files:
 Run the tests with `.venv/bin/python -m pytest tests/` after
 `python3 -m venv .venv && .venv/bin/pip install pillow pytest`.
 
+**Buyer bonus — the free web app:** ProofBench
+(https://proofbench-2kidajzh.manus.space) runs these same instruments
+in the browser — Print Check, the T9 Seam Check, and the Icon Slicer —
+verified independently against the certified fixtures on Nov 17, 2026.
+See `tools/PROOFBENCH-APP.md` for what it runs and its verification
+record.
+
 ## Installing the skills
 
 With the skills CLI (works for Claude Code, Cursor, Codex and others):
