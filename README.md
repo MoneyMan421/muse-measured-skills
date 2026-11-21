@@ -33,6 +33,7 @@ a guide measured a number, the skill carries the number.
 | `blender-practice` | Blender Practice, Measured | A measured Blender practice method — reference first, milestone ladder, comfort verdicts by number — with the desk-lamp constraint session's measured results |
 | `3d-avatar-production` | 3D Avatar Production, Measured | Avatar character production with every standard classed documented vs consensus: ARKit 52 groups, the 15 visemes in canonical spellings, VRChat's published budgets, Rigify DEF-bone export, and the shape-key export traps |
 | `hybrid-toon-pipeline` | Hybrid Toon Pipeline, Measured | Blender 2.5D hybrid toon pipeline with measured pass lines, every claim flagged [industry] or [ours]: two-tone band rules, the ≤2 px terminator, the line-flicker bound, stepped on-twos discipline, the failure atlas, and ToonCheck, the accepted companion checker |
+| `game-design` | Game Design, Measured | Game design rules stated as checkable lines, every claim flagged [industry] or [ours]: the one-sentence core loop, stepped difficulty with power-ups as pressure valves, juice as feedback, exact physics and one state ledger, anchored on the shipped Brick Breaker and Gaia treehouse diorama — with the playtest battery named as future work, not invented numbers |
 
 The `print-ready` skill covers Print-Ready AI's **complete** battery
 (procedural gate + T1–T10, read at the guide's Edition v15, final audit:
