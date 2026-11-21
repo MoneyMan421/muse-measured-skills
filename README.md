@@ -30,6 +30,8 @@ a guide measured a number, the skill carries the number.
 | `3d-effects` | 3D Effects Reference Guide ($29) | The mathematics of 3D effects and light for icon and 3D-look art |
 | `3d-animation` | 3D Animation Reference Guide ($39) | Animation math, the 12 principles in 3D, and the measurement discipline for motion |
 | `iconix` | Iconix Brand Reference Guide | Icon design in the gold-baroque / Diamond Mastery system, with store publishing rules |
+| `blender-practice` | Blender Practice, Measured | A measured Blender practice method — reference first, milestone ladder, comfort verdicts by number — with the desk-lamp constraint session's measured results |
+| `3d-avatar-production` | 3D Avatar Production, Measured | Avatar character production with every standard classed documented vs consensus: ARKit 52 groups, the 15 visemes in canonical spellings, VRChat's published budgets, Rigify DEF-bone export, and the shape-key export traps |
 
 The `print-ready` skill covers Print-Ready AI's **complete** battery
 (procedural gate + T1–T10, read at the guide's Edition v15, final audit:
