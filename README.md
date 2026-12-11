@@ -56,6 +56,10 @@ teaches the habit the next one uses.
 5. **guide-store-publishing** — sequence a multi-store digital
    guide launch so caps, approval windows and payout states are
    checked before anything is counted as sellable.
+6. **beat-maker** — design a beat to a spec: BPM, key and groove
+   stated up front, a 16-step drum grid, exact chords, an
+   arrangement map, and ready-to-paste prompts for AI music
+   generators or a DAW.
 
 ## How to use a skill
 
@@ -92,9 +96,10 @@ paid pack is the larger library, not the missing half of these.
 
 ## Status
 
-Seeding. The first five skills are adapted from the author's own
-working Muse skills. The first public verification run is
+Seeding. The skills are adapted from the author's own working
+Muse skills — the five-skill seed set first, with beat-maker
+added Dec 10, 2026. The first public verification run is
 published — avatar-media-verification, run-001, Nov 27, 2026,
-verified with findings, in `records/` — and the other four are
+verified with findings, in `records/` — and the other five are
 pending, as STATUS.md states plainly. Nothing here is
 pre-claimed.

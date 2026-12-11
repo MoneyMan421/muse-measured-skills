@@ -12,6 +12,7 @@ reference-grade; one makes it a claim with a date on it.
 | animation-motion-measurement | yes | 0 — pending | — | not yet run in this repo's cadence |
 | delegated-work-checkpointing | yes | 0 — pending | — | not yet run in this repo's cadence |
 | guide-store-publishing | yes | 0 — pending | — | not yet run in this repo's cadence |
+| beat-maker | yes | 0 — pending | — | not yet run in this repo's cadence |
 
 Counts on this page are counted from the records in `records/`,
 never carried forward from a previous figure. When the first runs
