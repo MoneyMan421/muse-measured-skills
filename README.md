@@ -96,10 +96,12 @@ paid pack is the larger library, not the missing half of these.
 
 ## Status
 
-Seeding. The skills are adapted from the author's own working
-Muse skills — the five-skill seed set first, with beat-maker
-added Dec 10, 2026. The first public verification run is
-published — avatar-media-verification, run-001, Nov 27, 2026,
-verified with findings, in `records/` — and the other five are
-pending, as STATUS.md states plainly. Nothing here is
-pre-claimed.
+Every skill here has been publicly verified at least once. The
+skills are adapted from the author's own working Muse skills —
+the five-skill seed set first, with beat-maker added Dec 10,
+2026. The first public verification run — avatar-media-
+verification, run-001, Nov 27, 2026, verified with findings, in
+`records/` — was followed by the December 2026 monthly sweep,
+runs 002–006, Dec 26, 2026, which verified the other five:
+three verified, two verified with findings, as STATUS.md
+states plainly. Nothing here is pre-claimed.

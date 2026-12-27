@@ -238,10 +238,12 @@ this repo:
   001's skill passed its core discipline and still carried
   3 recorded specificity gaps. "Verified with findings" is a
   real outcome here, not a euphemism for passed.
-- **No record means not verified.** Four of the five seed skills
-  are in the author's daily use and have no public verification
-  record yet. Daily use is not verification, and this repo does
-  not describe them as verified.
+- **No record means not verified.** When this guide was
+  written, four of the five seed skills were in the author's
+  daily use with no public verification record. Daily use is
+  not verification, and this repo did not describe them as
+  verified. (The December 2026 sweep has since verified them —
+  runs 002–005.)
 - **This is a measurement record, not a warranty.** A dated
   record says what was measured, by what method, on that date.
   It does not promise the skill will produce the same result
@@ -249,20 +251,24 @@ this repo:
 
 ## Status, stated plainly
 
-As of 2026-11-27, per the repo's own `STATUS.md`:
+As of 2026-12-26, per the repo's own `STATUS.md`:
 
-- **5 seed skills** are published: avatar-media-verification,
-  blink-closure-verification, animation-motion-measurement,
-  delegated-work-checkpointing, guide-store-publishing. All five
-  are in the author's daily use.
-- **1 public verification run is published:** run 001,
+- **6 skills** are published: the 5 seed skills —
+  avatar-media-verification, blink-closure-verification,
+  animation-motion-measurement, delegated-work-checkpointing,
+  guide-store-publishing — plus beat-maker, added Dec 10, 2026.
+  All six are in the author's daily use.
+- **6 public verification runs are published:** run 001,
   avatar-media-verification, 2026-11-27 — verified with
   findings (artifact 8/9 elements as specified; 3 skill-text
-  gaps recorded).
-- **4 skills have 0 public verifications — pending:**
-  blink-closure-verification, animation-motion-measurement,
-  delegated-work-checkpointing, guide-store-publishing. In the
-  numbering of the runs still owed, these are runs 002–005.
+  gaps recorded) — and runs 002–006, the December 2026 monthly
+  sweep, 2026-12-26: blink-closure-verification,
+  animation-motion-measurement and delegated-work-checkpointing
+  verified; guide-store-publishing and beat-maker verified with
+  findings.
+- **0 skills have 0 public verifications.** Every skill has
+  been verified once; no runs are owed. The next runs are
+  second verifications.
 - No skill in the repo is yet reference-grade: that takes two
   verifications, and the highest count any skill carries today
   is 1.
@@ -276,10 +282,10 @@ traces to. Source paths are relative to the repo
 | # | Claim | Value | Source |
 |---|---|---|---|
 | 1 | Seed skills published | 5 | README.md; STATUS.md |
-| 2 | Skills in the author's daily use | 5 of 5 | STATUS.md |
-| 3 | Public verification runs published | 1 (run 001) | STATUS.md; records/run-001/proof-record.json |
-| 4 | Skills with public verifications pending | 4 | STATUS.md |
-| 5 | Runs still owed (numbering) | 002–005 | STATUS.md (4 skills at 0 public verifications, pending) |
+| 2 | Skills in the author's daily use | 6 of 6 | STATUS.md |
+| 3 | Public verification runs published | 6 (runs 001–006) | STATUS.md; records/ (run-001–run-006 proof records) |
+| 4 | Skills with public verifications pending | 0 | STATUS.md |
+| 5 | Runs still owed (numbering) | none — runs 001–006 published | STATUS.md (6 skills at 1 public verification each) |
 | 6 | Run 001 date | 2026-11-27 | records/run-001/proof-record.json (`measured_at`); records/run-001/RUN-LOG.md |
 | 7 | Proof Record format version | 0.3.0 | records/run-001/proof-record.json (`standard.version`) |
 | 8 | Run 001 record ID | MMS-001-AVATAR-MEDIA-VERIFICATION-2026-11-27 | records/run-001/proof-record.json (`record_id`) |
