@@ -1,0 +1,89 @@
+{
+  "record_id": "MMS-006-BEAT-MAKER-2026-12-26",
+  "record_type": "checker_result",
+  "standard": {
+    "name": "Proof Record",
+    "version": "0.3.0"
+  },
+  "subject": {
+    "kind": "skill",
+    "name": "beat-maker \u2014 Measured Skills for Muse",
+    "version": "MoneyMan421/muse-measured-skills @ 2ee9e546",
+    "content_sha256": "3104f5631b6e5affeade8b4f110a499b967073b1da0517cc84382934af735841"
+  },
+  "method": {
+    "tool": "The repo's own verification procedure (GUIDE.md), applied as a text-conformance sweep: published text diffed in full against the author's local source text, headings and numeric tokens compared by count, named references resolved",
+    "tool_version": "Published SKILL.md sha256:3104f5631b6e5affeade8b4f110a499b967073b1da0517cc84382934af735841; local SKILL.md sha256:3104f5631b6e5affeade8b4f110a499b967073b1da0517cc84382934af735841",
+    "procedure": "Monthly-sweep text-conformance verification, following GUIDE.md's generalised procedure: the published skill text was pinned by sha256; the spec of record (six checks, fixed by the sweep brief before any skill file was opened in this run) was written down first; the deliverable itself was opened \u2014 the published SKILL.md read in full from the repo and diffed line by line against the author's current local SKILL.md, the local source the repo's skills are adapted from; section headings and numeric tokens were extracted and compared by count; every named reference was resolved. Verdicts use run-001's taxonomy: present as specified / present but deviating / absent.",
+    "measured_at": "2026-12-26",
+    "environment": "Repo: MoneyMan421/muse-measured-skills @ 2ee9e546ac375f2bd966308a4928f7c55466d882. Local source: ~/workspace/custom-skills/ (24 folders, counted 2026-12-26)."
+  },
+  "measurements": [
+    {
+      "name": "published_text_pinned",
+      "value": "Retrieved text is 2,150 bytes, equal to the repo listing size for skills/beat-maker/SKILL.md; sha256 3104f563\u2026 pinned before comparison",
+      "target": "Repo SKILL.md retrieved byte-exact (byte count equal to the repo listing) and pinned by sha256 before any comparison is made",
+      "result": "pass"
+    },
+    {
+      "name": "frontmatter_valid",
+      "value": "Frontmatter present; name is beat-maker, equal to the folder name; description states the beat-architect purpose \u2014 identical to the local file, which is the one local skill in this sweep whose SKILL.md carries its own frontmatter",
+      "target": "YAML frontmatter present; name equal to the repo folder name; a description present and describing the same skill as the local source",
+      "result": "pass"
+    },
+    {
+      "name": "structure_conformance",
+      "value": "Identical: 3 headings in both texts ('Beat Maker Skill', 'Core Role', 'Workflow'), same order, same content \u2014 the line-by-line diff of the two files is 0 lines",
+      "target": "Section headings match the local SKILL.md section for section, allowing only the public-adaptation swaps (platform connectors boilerplate replaced by repo sections) and an appended Verification section",
+      "result": "pass"
+    },
+    {
+      "name": "numeric_specs_preserved",
+      "value": "Identical: numeric token counts match exactly in both texts (16-step grid, bar counts in the arrangement map, chord figures) \u2014 trivially, because the files are byte-identical (same sha256)",
+      "target": "Every numeric tolerance or target value in the local SKILL.md appears with the same value in the repo SKILL.md",
+      "result": "pass"
+    },
+    {
+      "name": "named_references_exist",
+      "value": "The text names four external AI music generators (Suno, Udio, ElevenLabs, EaseMuse) as prompt targets, carried identically in both texts; they are examples of where the output prompts are pasted, not dependencies of the method. The skill references no local or repo files, so nothing further requires resolution",
+      "target": "Every skill, file, or tool the repo text names as a pointer or dependency exists \u2014 in this repo, or in the author's local library where the text points there",
+      "result": "pass"
+    },
+    {
+      "name": "check_stated",
+      "value": "ABSENT: the published text contains no Verification section and no status line \u2014 the other five skills in this repo each carry both. The workflow states its specs up front (BPM, key, groove feel, 16-step grid, exact chords, arrangement map) but never states how a produced blueprint is checked against them",
+      "target": "The repo text states how the skill's output is verified, consistent with the check recorded for it in GUIDE.md's skill table",
+      "result": "fail"
+    }
+  ],
+  "verdict": {
+    "outcome": "VERIFIED WITH FINDINGS \u2014 the published text is byte-identical to the author's current local skill (sha256 match on both files; diff of 0 lines), the strongest text-conformance result in this sweep. The finding is against the repo's own premise, not the publication: the skill states no verification method, so it is now a dated claim whose check is unstated, and a revision adding a Verification section is owed before verification #2.",
+    "deficits": [
+      "Skill gap: no Verification section and no 'not yet verified' status line in the skill text \u2014 present in all five other skills in this repo. The repo's stated premise ('every skill states how its output gets verified', README/GUIDE) is not met by this skill's text. A revision adding a Verification section is owed before verification #2."
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "file",
+      "locator": "records/run-006/RUN-LOG.md",
+      "sha256": "ef872fa0e0043fb33f79e4a354dbcdf4cf587ffe3057737e66c5f8b99eb73f37"
+    },
+    {
+      "kind": "file",
+      "locator": "records/run-006/measurements.json",
+      "sha256": "a524acb4d06728125ab7afa72b414722dd4e91c2d531fc3154910b5522cf87a7"
+    }
+  ],
+  "limitations": [
+    "This run verifies the published skill text against the author's current local source text, and the existence of the references the text names. It does not exercise the skill against a live task artifact; an artifact run is the second, distinct verification this skill needs before it is reference-grade (two verifications, per STATUS.md)."
+  ],
+  "context": {
+    "related_record_ids": [
+      "MMS-001-AVATAR-MEDIA-VERIFICATION-2026-11-27"
+    ]
+  },
+  "supersedes": null,
+  "issued_by": "Mira \u2014 muse-measured-skills verification run-006 (monthly sweep), 2026-12-26",
+  "issued_at": "2026-12-26T23:02:03-07:00",
+  "body_sha256": "f2843cbd82f975dae619a26f79239c195b945f7812361731bd44eb90c176b3dd"
+}

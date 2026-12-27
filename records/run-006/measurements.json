@@ -1,0 +1,64 @@
+{
+  "artifact": {
+    "format": "Markdown text (SKILL.md), 2150 bytes — the author's current local source text, opened and read in full",
+    "path": "~/workspace/custom-skills/beat-maker/SKILL.md",
+    "sha256": "3104f5631b6e5affeade8b4f110a499b967073b1da0517cc84382934af735841"
+  },
+  "elements": [
+    {
+      "element": "published_text_pinned",
+      "measured": "Retrieved text is 2,150 bytes, equal to the repo listing size for skills/beat-maker/SKILL.md; sha256 3104f563… pinned before comparison",
+      "target": "Repo SKILL.md retrieved byte-exact (byte count equal to the repo listing) and pinned by sha256 before any comparison is made",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "frontmatter_valid",
+      "measured": "Frontmatter present; name is beat-maker, equal to the folder name; description states the beat-architect purpose — identical to the local file, which is the one local skill in this sweep whose SKILL.md carries its own frontmatter",
+      "target": "YAML frontmatter present; name equal to the repo folder name; a description present and describing the same skill as the local source",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "structure_conformance",
+      "measured": "Identical: 3 headings in both texts ('Beat Maker Skill', 'Core Role', 'Workflow'), same order, same content — the line-by-line diff of the two files is 0 lines",
+      "target": "Section headings match the local SKILL.md section for section, allowing only the public-adaptation swaps (platform connectors boilerplate replaced by repo sections) and an appended Verification section",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "numeric_specs_preserved",
+      "measured": "Identical: numeric token counts match exactly in both texts (16-step grid, bar counts in the arrangement map, chord figures) — trivially, because the files are byte-identical (same sha256)",
+      "target": "Every numeric tolerance or target value in the local SKILL.md appears with the same value in the repo SKILL.md",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "named_references_exist",
+      "measured": "The text names four external AI music generators (Suno, Udio, ElevenLabs, EaseMuse) as prompt targets, carried identically in both texts; they are examples of where the output prompts are pasted, not dependencies of the method. The skill references no local or repo files, so nothing further requires resolution",
+      "target": "Every skill, file, or tool the repo text names as a pointer or dependency exists — in this repo, or in the author's local library where the text points there",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "check_stated",
+      "measured": "ABSENT: the published text contains no Verification section and no status line — the other five skills in this repo each carry both. The workflow states its specs up front (BPM, key, groove feel, 16-step grid, exact chords, arrangement map) but never states how a produced blueprint is checked against them",
+      "target": "The repo text states how the skill's output is verified, consistent with the check recorded for it in GUIDE.md's skill table",
+      "verdict": "absent"
+    }
+  ],
+  "method": "Monthly-sweep text-conformance verification, following GUIDE.md's generalised procedure: the published skill text was pinned by sha256; the spec of record (six checks, fixed by the sweep brief before any skill file was opened in this run) was written down first; the deliverable itself was opened — the published SKILL.md read in full from the repo and diffed line by line against the author's current local SKILL.md, the local source the repo's skills are adapted from; section headings and numeric tokens were extracted and compared by count; every named reference was resolved. Verdicts use run-001's taxonomy: present as specified / present but deviating / absent.",
+  "observations_outside_spec": [
+    "Byte-identity cuts both ways: because the published text is an exact copy of the local skill, the missing Verification section is a gap in the skill itself, not something introduced by publication."
+  ],
+  "overall_outcome": "5 of 6 spec checks present as specified; 1 absent (check_stated — no Verification section in the skill text). Text conformance itself is exact: the two files are byte-identical.",
+  "run": "run-006",
+  "skill_followability": {
+    "followed": "The repo's own verification procedure (GUIDE.md, steps 1–10) was followed as written: text pinned by hash, spec written before measuring, the deliverable itself opened and compared, verdicts given check by check, observations outside the spec recorded, the skill text judged as well as the publication, and the record published dated with STATUS.md updated in the same pass.",
+    "insufficiencies": [
+      "The skill can be followed as a production workflow, but it cannot be verified against its own stated check, because it states none: a checker holding only this text knows what a blueprint must contain, not how its correctness is measured (e.g. grid programmed as drawn, chords as named, prompts matching the stated BPM/key)."
+    ],
+    "verdict": "Followable as written on the author's own Muse; not fully followable from this repo alone — see insufficiencies"
+  },
+  "skill_under_test": {
+    "name": "beat-maker",
+    "published_source": "MoneyMan421/muse-measured-skills @ 2ee9e546",
+    "skill_file": "skills/beat-maker/SKILL.md",
+    "skill_file_sha256": "3104f5631b6e5affeade8b4f110a499b967073b1da0517cc84382934af735841"
+  }
+}
