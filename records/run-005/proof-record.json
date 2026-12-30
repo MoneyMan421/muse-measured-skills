@@ -1,0 +1,90 @@
+{
+  "record_id": "MMS-005-GUIDE-STORE-PUBLISHING-2026-12-26",
+  "record_type": "checker_result",
+  "standard": {
+    "name": "Proof Record",
+    "version": "0.3.0"
+  },
+  "subject": {
+    "kind": "skill",
+    "name": "guide-store-publishing \u2014 Measured Skills for Muse",
+    "version": "MoneyMan421/muse-measured-skills @ 2ee9e546",
+    "content_sha256": "307652fca881420e265c5951b17de85383cafc2b463c6b2a5ba26ed0fe115297"
+  },
+  "method": {
+    "tool": "The repo's own verification procedure (GUIDE.md), applied as a text-conformance sweep: published text diffed in full against the author's local source text, headings and numeric tokens compared by count, named references resolved",
+    "tool_version": "Published SKILL.md sha256:307652fca881420e265c5951b17de85383cafc2b463c6b2a5ba26ed0fe115297; local SKILL.md sha256:d092a5cb82d204ee7dad368d8c5395ab8bcec756ff10ad2a3d3dbae5845a349b",
+    "procedure": "Monthly-sweep text-conformance verification, following GUIDE.md's generalised procedure: the published skill text was pinned by sha256; the spec of record (six checks, fixed by the sweep brief before any skill file was opened in this run) was written down first; the deliverable itself was opened \u2014 the published SKILL.md read in full from the repo and diffed line by line against the author's current local SKILL.md, the local source the repo's skills are adapted from; section headings and numeric tokens were extracted and compared by count; every named reference was resolved. Verdicts use run-001's taxonomy: present as specified / present but deviating / absent.",
+    "measured_at": "2026-12-26",
+    "environment": "Repo: MoneyMan421/muse-measured-skills @ 2ee9e546ac375f2bd966308a4928f7c55466d882. Local source: ~/workspace/custom-skills/ (24 folders, counted 2026-12-26)."
+  },
+  "measurements": [
+    {
+      "name": "published_text_pinned",
+      "value": "Retrieved text is 6,361 bytes, equal to the repo listing size for skills/guide-store-publishing/SKILL.md; sha256 307652fc\u2026 pinned before comparison",
+      "target": "Repo SKILL.md retrieved byte-exact (byte count equal to the repo listing) and pinned by sha256 before any comparison is made",
+      "result": "pass"
+    },
+    {
+      "name": "frontmatter_valid",
+      "value": "Frontmatter present; name is guide-store-publishing, equal to the folder name; description states the multi-store sequencing purpose and names the Store Operations boundary \u2014 the local skill's purpose (local title: 'Publish guides across multiple stores')",
+      "target": "YAML frontmatter present; name equal to the repo folder name; a description present and describing the same skill as the local source",
+      "result": "pass"
+    },
+    {
+      "name": "structure_conformance",
+      "value": "Repo carries 10 headings, local 8. The six method sections match the local sections in heading and order; the local 'Available connectors' section is replaced by 'Tools this skill uses'; the repo appends a Verification section \u2014 and one further section with no local counterpart: 'Amendment \u2014 the boundary with Store Operations (folded in)'. That section's substance is corroborated (see deficits) but its exact wording cannot be diffed against a local original, because none exists as a standalone file",
+      "target": "Section headings match the local SKILL.md section for section, allowing only the public-adaptation swaps (platform connectors boilerplate replaced by repo sections) and an appended Verification section",
+      "result": "fail"
+    },
+    {
+      "name": "numeric_specs_preserved",
+      "value": "Neither text carries numeric constants \u2014 caps, windows and states are per-store values read live, not fixed in the skill. Token extraction found zero numeric tokens in both files",
+      "target": "Every numeric tolerance or target value in the local SKILL.md appears with the same value in the repo SKILL.md",
+      "result": "pass"
+    },
+    {
+      "name": "named_references_exist",
+      "value": "The repo text names Muse's Store Operations skill as its governing base: that skill exists in the author's local system skills (/opt/muse/skills/store-operations/SKILL.md), which is where the text points \u2014 but it is not in this repo, so a reader of this repo alone cannot follow the pointer. Gumroad and Stripe are named as example store connections; both exist as the author's connectors. No repo-internal file references are made",
+      "target": "Every skill, file, or tool the repo text names as a pointer or dependency exists \u2014 in this repo, or in the author's local library where the text points there",
+      "result": "pass"
+    },
+    {
+      "name": "check_stated",
+      "value": "Verification section present: a listing counts only after its live product page has been opened and title, price, visibility and buy path confirmed from the page itself; each store reported in one of the five stated states with the reason for any non-sellable state. Matches the check recorded for this skill in GUIDE.md",
+      "target": "The repo text states how the skill's output is verified, consistent with the check recorded for it in GUIDE.md's skill table",
+      "result": "pass"
+    }
+  ],
+  "verdict": {
+    "outcome": "VERIFIED WITH FINDINGS \u2014 the method conforms to the author's current local skill: same sellability checks, same five store states, same resume-without-duplicates rules, same live-page verification. One structural deviation is recorded (the appended amendment section exceeds the spec's allowed appendage and has no local original to diff against), and both findings concern the Store Operations boundary apparatus \u2014 not the method.",
+    "deficits": [
+      "The folded-in Amendment section has no standalone local original to diff against: a search of ~/workspace/custom-skills and /opt/muse/skills found no file containing its text. Its substance is corroborated \u2014 the local SKILL.md's opening bullets state the same boundary, and the skill's local design record (skill.yaml rationale) describes the skill as the named multi-store extension of Store Operations \u2014 but its exact wording is unverifiable against a local source.",
+      "The governing base skill the text defers to (Muse's Store Operations skill) is not published in this repo, so a reader of this repo alone cannot read the base rules this skill extends."
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "file",
+      "locator": "records/run-005/RUN-LOG.md",
+      "sha256": "b87cfc4708f2470bf969242cf2edb53423616267a57d549d921d705cc4099900"
+    },
+    {
+      "kind": "file",
+      "locator": "records/run-005/measurements.json",
+      "sha256": "baf626656c9cdf2b03fd3a01f77660721170c87133bb8617ba2da5c3ae6f5c38"
+    }
+  ],
+  "limitations": [
+    "This run verifies the published skill text against the author's current local source text, and the existence of the references the text names. It does not exercise the skill against a live task artifact; an artifact run is the second, distinct verification this skill needs before it is reference-grade (two verifications, per STATUS.md)."
+  ],
+  "context": {
+    "related_record_ids": [
+      "MMS-001-AVATAR-MEDIA-VERIFICATION-2026-11-27"
+    ]
+  },
+  "supersedes": null,
+  "issued_by": "Mira \u2014 muse-measured-skills verification run-005 (monthly sweep), 2026-12-26",
+  "issued_at": "2026-12-26T23:02:03-07:00",
+  "body_sha256": "3a3ec6447109216f57bf55671f9330cc7d749c245cefb108de7d264ca8566a97"
+}

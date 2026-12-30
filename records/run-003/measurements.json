@@ -1,0 +1,65 @@
+{
+  "artifact": {
+    "format": "Markdown text (SKILL.md), 3160 bytes — the author's current local source text, opened and read in full",
+    "path": "~/workspace/custom-skills/animation_motion_measurement/SKILL.md",
+    "sha256": "31a3b5cfad61c89b25cce15098477460a2db120b78c9983ecf7207a4d43f52c8"
+  },
+  "elements": [
+    {
+      "element": "published_text_pinned",
+      "measured": "Retrieved text is 4,166 bytes, equal to the repo listing size for skills/animation-motion-measurement/SKILL.md; sha256 b74abd3f… pinned before comparison",
+      "target": "Repo SKILL.md retrieved byte-exact (byte count equal to the repo listing) and pinned by sha256 before any comparison is made",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "frontmatter_valid",
+      "measured": "Frontmatter present; name is animation-motion-measurement, equal to the folder name; description states frame measurement against numeric targets at a locked frame rate — the local skill's purpose (local title: 'Measure animation motion from frames')",
+      "target": "YAML frontmatter present; name equal to the repo folder name; a description present and describing the same skill as the local source",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "structure_conformance",
+      "measured": "Repo carries 7 headings, local 7; identical section for section except the local 'Available connectors' section is dropped (its pointer to avatar-media-verification is folded into the method bullets) and the repo appends 'Verification'. The four method sections and 'Alternatives for better results' match in heading and order",
+      "target": "Section headings match the local SKILL.md section for section, allowing only the public-adaptation swaps (platform connectors boilerplate replaced by repo sections) and an appended Verification section",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "numeric_specs_preserved",
+      "measured": "Neither text carries numeric constants — motion targets are stated per test, not fixed in the skill. Token extraction found zero numeric tokens in both files, so there was no value to lose or alter",
+      "target": "Every numeric tolerance or target value in the local SKILL.md appears with the same value in the repo SKILL.md",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "named_references_exist",
+      "measured": "The repo text names avatar-media-verification (present in this repo) and Python, numpy and PIL as example tracking tooling — general-purpose libraries named as an example, not repo files",
+      "target": "Every skill, file, or tool the repo text names as a pointer or dependency exists — in this repo, or in the author's local library where the text points there",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "check_stated",
+      "measured": "Verification section present: every number from frame-by-frame tracking of the actual video, the tracker verified by an overlay drawn onto the real frames, each test reported as target, measured, verdict at the locked frame rate, measurement file saved. Matches the check recorded for this skill in GUIDE.md",
+      "target": "The repo text states how the skill's output is verified, consistent with the check recorded for it in GUIDE.md's skill table",
+      "verdict": "present as specified"
+    }
+  ],
+  "method": "Monthly-sweep text-conformance verification, following GUIDE.md's generalised procedure: the published skill text was pinned by sha256; the spec of record (six checks, fixed by the sweep brief before any skill file was opened in this run) was written down first; the deliverable itself was opened — the published SKILL.md read in full from the repo and diffed line by line against the author's current local SKILL.md, the local source the repo's skills are adapted from; section headings and numeric tokens were extracted and compared by count; every named reference was resolved. Verdicts use run-001's taxonomy: present as specified / present but deviating / absent.",
+  "observations_outside_spec": [
+    "Punctuation-level differences only: the published text restores hyphens in compound modifiers that the local file drops ('per-second value', 'on-screen counter', 'measured-against-target') and removes extra blank lines. Meaning is identical at every compared line.",
+    "Local-only platform boilerplate (the 'Available connectors' section, including a pointer to the custom-connector-setup system skill) is not carried into the public text — the correct call for a portable published skill."
+  ],
+  "overall_outcome": "All 6 spec checks present as specified. 80 diff lines between the two texts resolve, on inspection, into frontmatter, hyphenation, blank lines, dropped platform boilerplate, and the appended Verification section — no method content differs.",
+  "run": "run-003",
+  "skill_followability": {
+    "followed": "The repo's own verification procedure (GUIDE.md, steps 1–10) was followed as written: text pinned by hash, spec written before measuring, the deliverable itself opened and compared, verdicts given check by check, observations outside the spec recorded, the skill text judged as well as the publication, and the record published dated with STATUS.md updated in the same pass.",
+    "insufficiencies": [
+      "None found in the published text for this run's purpose: the spec of record could be applied to it exactly as written."
+    ],
+    "verdict": "Followable as written for a text-conformance sweep"
+  },
+  "skill_under_test": {
+    "name": "animation-motion-measurement",
+    "published_source": "MoneyMan421/muse-measured-skills @ 2ee9e546",
+    "skill_file": "skills/animation-motion-measurement/SKILL.md",
+    "skill_file_sha256": "b74abd3f15e62e4e1c3f3dcce70b7556eb32effd0bb4822a05b7d6abe6d887d0"
+  }
+}

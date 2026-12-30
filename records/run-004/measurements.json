@@ -1,0 +1,65 @@
+{
+  "artifact": {
+    "format": "Markdown text (SKILL.md), 2979 bytes — the author's current local source text, opened and read in full",
+    "path": "~/workspace/custom-skills/delegated_work_checkpointing/SKILL.md",
+    "sha256": "e25ce5006003687fdfc5d9f03fd9dfb56a988ebffea4e09b2b2ab3ad3cc36bdb"
+  },
+  "elements": [
+    {
+      "element": "published_text_pinned",
+      "measured": "Retrieved text is 3,977 bytes, equal to the repo listing size for skills/delegated-work-checkpointing/SKILL.md; sha256 4891296c… pinned before comparison",
+      "target": "Repo SKILL.md retrieved byte-exact (byte count equal to the repo listing) and pinned by sha256 before any comparison is made",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "frontmatter_valid",
+      "measured": "Frontmatter present; name is delegated-work-checkpointing, equal to the folder name; description states the named deliverable, written checkpoints, and verified handoff — the local skill's purpose (local title: 'Checkpoint delegated work and verify its deliverable')",
+      "target": "YAML frontmatter present; name equal to the repo folder name; a description present and describing the same skill as the local source",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "structure_conformance",
+      "measured": "Repo carries 7 headings, local 7; identical section for section except the local 'Available connectors' section is dropped and the repo appends 'Verification'. The four method sections and 'Alternatives for better results' match in heading and order",
+      "target": "Section headings match the local SKILL.md section for section, allowing only the public-adaptation swaps (platform connectors boilerplate replaced by repo sections) and an appended Verification section",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "numeric_specs_preserved",
+      "measured": "Neither text carries numeric constants — the skill's quantities are per-task (deliverable path, section list, checkpoint coverage). Token extraction found zero numeric tokens in both files",
+      "target": "Every numeric tolerance or target value in the local SKILL.md appears with the same value in the repo SKILL.md",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "named_references_exist",
+      "measured": "The repo text names no external skill, file, or script — its only artefact is the deliverable file the user names per task. Nothing to resolve; the check passes vacuously and is recorded as such",
+      "target": "Every skill, file, or tool the repo text names as a pointer or dependency exists — in this repo, or in the author's local library where the text points there",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "check_stated",
+      "measured": "Verification section present: the named deliverable is opened and read before any result is reported, every required section confirmed present and complete, checkpoint entries covering every piece claimed done; a missing or incomplete deliverable is reported as unfinished. Matches the check recorded for this skill in GUIDE.md",
+      "target": "The repo text states how the skill's output is verified, consistent with the check recorded for it in GUIDE.md's skill table",
+      "verdict": "present as specified"
+    }
+  ],
+  "method": "Monthly-sweep text-conformance verification, following GUIDE.md's generalised procedure: the published skill text was pinned by sha256; the spec of record (six checks, fixed by the sweep brief before any skill file was opened in this run) was written down first; the deliverable itself was opened — the published SKILL.md read in full from the repo and diffed line by line against the author's current local SKILL.md, the local source the repo's skills are adapted from; section headings and numeric tokens were extracted and compared by count; every named reference was resolved. Verdicts use run-001's taxonomy: present as specified / present but deviating / absent.",
+  "observations_outside_spec": [
+    "Tool names are generalised for portability: where the local text says to open the deliverable with a named platform tool (`muse.read`), the published text says 'Open the deliverable file'. The instruction's force is unchanged.",
+    "One spelling variant between the texts: the published text reads 'programme' where the local reads 'program', in the deliverable-layout reuse line. No meaning differs."
+  ],
+  "overall_outcome": "All 6 spec checks present as specified (one vacuously — the text names no external references). 71 diff lines resolve into frontmatter, punctuation, dropped platform boilerplate, tool-name generalisation, and the appended Verification section.",
+  "run": "run-004",
+  "skill_followability": {
+    "followed": "The repo's own verification procedure (GUIDE.md, steps 1–10) was followed as written: text pinned by hash, spec written before measuring, the deliverable itself opened and compared, verdicts given check by check, observations outside the spec recorded, the skill text judged as well as the publication, and the record published dated with STATUS.md updated in the same pass.",
+    "insufficiencies": [
+      "None found in the published text for this run's purpose: the spec of record could be applied to it exactly as written."
+    ],
+    "verdict": "Followable as written for a text-conformance sweep"
+  },
+  "skill_under_test": {
+    "name": "delegated-work-checkpointing",
+    "published_source": "MoneyMan421/muse-measured-skills @ 2ee9e546",
+    "skill_file": "skills/delegated-work-checkpointing/SKILL.md",
+    "skill_file_sha256": "4891296ccceae4b1c2704e94e7e40b16a47158f0bca4bb004854f9fbaeba5e3d"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "artifact": {
+    "format": "Markdown text (SKILL.md), 4467 bytes — the author's current local source text, opened and read in full",
+    "path": "~/workspace/custom-skills/blink_closure_verification/SKILL.md",
+    "sha256": "bc60982cf3e483019bdc22d5a9f020b28076c5687c515fe5e60d38e3ef2eca68"
+  },
+  "elements": [
+    {
+      "element": "published_text_pinned",
+      "measured": "Retrieved text is 5,631 bytes, equal to the repo listing size for skills/blink-closure-verification/SKILL.md; sha256 98b93922… pinned before comparison",
+      "target": "Repo SKILL.md retrieved byte-exact (byte count equal to the repo listing) and pinned by sha256 before any comparison is made",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "frontmatter_valid",
+      "measured": "Frontmatter present; name is blink-closure-verification, equal to the folder name; description states pixel measurement at 0%, 50% and 100% closure — the local skill's purpose (the local SKILL.md carries no frontmatter; its title is 'Verify blink and eye closure against numeric specs')",
+      "target": "YAML frontmatter present; name equal to the repo folder name; a description present and describing the same skill as the local source",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "structure_conformance",
+      "measured": "Repo carries 9 headings, local 8; identical section for section except the local 'Available connectors' section is replaced by 'Related skills in this repo' and the repo appends 'Verification'. Method sections are the same five, in the same order, with the same headings",
+      "target": "Section headings match the local SKILL.md section for section, allowing only the public-adaptation swaps (platform connectors boilerplate replaced by repo sections) and an appended Verification section",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "numeric_specs_preserved",
+      "measured": "Tolerance values identical in both texts: residual gap ≤2% of eye width at 100% closure, lid edge at 50% ±5% of open height at 50% closure, closure states 0%/50%/100%, overclosure a fail, sync error reported for paired eyes. The repo text mentions the state percentages more often only because its frontmatter description and Verification section restate them",
+      "target": "Every numeric tolerance or target value in the local SKILL.md appears with the same value in the repo SKILL.md",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "named_references_exist",
+      "measured": "The repo text names animation-motion-measurement and avatar-media-verification as related skills; both exist in this repo (skills/ listing read 2026-12-26). No files or scripts are named",
+      "target": "Every skill, file, or tool the repo text names as a pointer or dependency exists — in this repo, or in the author's local library where the text points there",
+      "verdict": "present as specified"
+    },
+    {
+      "element": "check_stated",
+      "measured": "Verification section present: every verdict must trace to frames or sheet cells actually extracted and measured in pixels — closure fraction at 0/50/100%, residual gap as % of eye width, overclosure yes/no, sync error — with the measured file and frame or cell named for every number. Matches the check recorded for this skill in GUIDE.md",
+      "target": "The repo text states how the skill's output is verified, consistent with the check recorded for it in GUIDE.md's skill table",
+      "verdict": "present as specified"
+    }
+  ],
+  "method": "Monthly-sweep text-conformance verification, following GUIDE.md's generalised procedure: the published skill text was pinned by sha256; the spec of record (six checks, fixed by the sweep brief before any skill file was opened in this run) was written down first; the deliverable itself was opened — the published SKILL.md read in full from the repo and diffed line by line against the author's current local SKILL.md, the local source the repo's skills are adapted from; section headings and numeric tokens were extracted and compared by count; every named reference was resolved. Verdicts use run-001's taxonomy: present as specified / present but deviating / absent.",
+  "observations_outside_spec": [
+    "Public adaptation: the local text's character-specific lock — Fern's brass iris-lid device eye, named as hers — is generalised in the published text to any character with a device or prosthetic eye, with the brass iris-lid kept as the worked example. The sync rule and per-cell/per-frame checks are unchanged.",
+    "Provenance not carried into the public text: the local text's origin note (BlinkMend feed item, Nov 25, 2026) and its named future checker (BlinkCheck, in the ProofBench family) do not appear in the published text. No method content is lost by either omission."
+  ],
+  "overall_outcome": "All 6 spec checks present as specified. The published text is the local skill, adapted for publication exactly as the repo's README describes (adapted from the author's working skills): no tolerance, step, or report requirement differs.",
+  "run": "run-002",
+  "skill_followability": {
+    "followed": "The repo's own verification procedure (GUIDE.md, steps 1–10) was followed as written: text pinned by hash, spec written before measuring, the deliverable itself opened and compared, verdicts given check by check, observations outside the spec recorded, the skill text judged as well as the publication, and the record published dated with STATUS.md updated in the same pass.",
+    "insufficiencies": [
+      "None found in the published text for this run's purpose: the spec of record could be applied to it exactly as written."
+    ],
+    "verdict": "Followable as written for a text-conformance sweep"
+  },
+  "skill_under_test": {
+    "name": "blink-closure-verification",
+    "published_source": "MoneyMan421/muse-measured-skills @ 2ee9e546",
+    "skill_file": "skills/blink-closure-verification/SKILL.md",
+    "skill_file_sha256": "98b93922575d9dd354fbdda4c697dd348dbc707bfbbb13b2c9937db63e9a42f0"
+  }
+}

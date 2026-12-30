@@ -1,0 +1,89 @@
+{
+  "record_id": "MMS-003-ANIMATION-MOTION-MEASUREMENT-2026-12-26",
+  "record_type": "checker_result",
+  "standard": {
+    "name": "Proof Record",
+    "version": "0.3.0"
+  },
+  "subject": {
+    "kind": "skill",
+    "name": "animation-motion-measurement \u2014 Measured Skills for Muse",
+    "version": "MoneyMan421/muse-measured-skills @ 2ee9e546",
+    "content_sha256": "b74abd3f15e62e4e1c3f3dcce70b7556eb32effd0bb4822a05b7d6abe6d887d0"
+  },
+  "method": {
+    "tool": "The repo's own verification procedure (GUIDE.md), applied as a text-conformance sweep: published text diffed in full against the author's local source text, headings and numeric tokens compared by count, named references resolved",
+    "tool_version": "Published SKILL.md sha256:b74abd3f15e62e4e1c3f3dcce70b7556eb32effd0bb4822a05b7d6abe6d887d0; local SKILL.md sha256:31a3b5cfad61c89b25cce15098477460a2db120b78c9983ecf7207a4d43f52c8",
+    "procedure": "Monthly-sweep text-conformance verification, following GUIDE.md's generalised procedure: the published skill text was pinned by sha256; the spec of record (six checks, fixed by the sweep brief before any skill file was opened in this run) was written down first; the deliverable itself was opened \u2014 the published SKILL.md read in full from the repo and diffed line by line against the author's current local SKILL.md, the local source the repo's skills are adapted from; section headings and numeric tokens were extracted and compared by count; every named reference was resolved. Verdicts use run-001's taxonomy: present as specified / present but deviating / absent.",
+    "measured_at": "2026-12-26",
+    "environment": "Repo: MoneyMan421/muse-measured-skills @ 2ee9e546ac375f2bd966308a4928f7c55466d882. Local source: ~/workspace/custom-skills/ (24 folders, counted 2026-12-26)."
+  },
+  "measurements": [
+    {
+      "name": "published_text_pinned",
+      "value": "Retrieved text is 4,166 bytes, equal to the repo listing size for skills/animation-motion-measurement/SKILL.md; sha256 b74abd3f\u2026 pinned before comparison",
+      "target": "Repo SKILL.md retrieved byte-exact (byte count equal to the repo listing) and pinned by sha256 before any comparison is made",
+      "result": "pass"
+    },
+    {
+      "name": "frontmatter_valid",
+      "value": "Frontmatter present; name is animation-motion-measurement, equal to the folder name; description states frame measurement against numeric targets at a locked frame rate \u2014 the local skill's purpose (local title: 'Measure animation motion from frames')",
+      "target": "YAML frontmatter present; name equal to the repo folder name; a description present and describing the same skill as the local source",
+      "result": "pass"
+    },
+    {
+      "name": "structure_conformance",
+      "value": "Repo carries 7 headings, local 7; identical section for section except the local 'Available connectors' section is dropped (its pointer to avatar-media-verification is folded into the method bullets) and the repo appends 'Verification'. The four method sections and 'Alternatives for better results' match in heading and order",
+      "target": "Section headings match the local SKILL.md section for section, allowing only the public-adaptation swaps (platform connectors boilerplate replaced by repo sections) and an appended Verification section",
+      "result": "pass"
+    },
+    {
+      "name": "numeric_specs_preserved",
+      "value": "Neither text carries numeric constants \u2014 motion targets are stated per test, not fixed in the skill. Token extraction found zero numeric tokens in both files, so there was no value to lose or alter",
+      "target": "Every numeric tolerance or target value in the local SKILL.md appears with the same value in the repo SKILL.md",
+      "result": "pass"
+    },
+    {
+      "name": "named_references_exist",
+      "value": "The repo text names avatar-media-verification (present in this repo) and Python, numpy and PIL as example tracking tooling \u2014 general-purpose libraries named as an example, not repo files",
+      "target": "Every skill, file, or tool the repo text names as a pointer or dependency exists \u2014 in this repo, or in the author's local library where the text points there",
+      "result": "pass"
+    },
+    {
+      "name": "check_stated",
+      "value": "Verification section present: every number from frame-by-frame tracking of the actual video, the tracker verified by an overlay drawn onto the real frames, each test reported as target, measured, verdict at the locked frame rate, measurement file saved. Matches the check recorded for this skill in GUIDE.md",
+      "target": "The repo text states how the skill's output is verified, consistent with the check recorded for it in GUIDE.md's skill table",
+      "result": "pass"
+    }
+  ],
+  "verdict": {
+    "outcome": "VERIFIED \u2014 the published text conforms to the author's current local skill on every check in the spec of record: same locked-frame-rate method, same tracker-verification rule, same target/measured/verdict reporting. Differences are punctuation-level plus the repo's appended Verification section.",
+    "deficits": [
+      "Observation \u2014 hyphenation and blank-line differences between the local and published texts are cosmetic; no sentence's meaning differs."
+    ]
+  },
+  "evidence": [
+    {
+      "kind": "file",
+      "locator": "records/run-003/RUN-LOG.md",
+      "sha256": "511ba0b3cd15de5b72ebe4803534a836a43ca7d1c36f91d9e28b0160a9cf04b4"
+    },
+    {
+      "kind": "file",
+      "locator": "records/run-003/measurements.json",
+      "sha256": "2c1f7d92e2433d783c2a0e113f32cc362a8c4c33d1734a1887dd60c1d2054801"
+    }
+  ],
+  "limitations": [
+    "This run verifies the published skill text against the author's current local source text, and the existence of the references the text names. It does not exercise the skill against a live task artifact; an artifact run is the second, distinct verification this skill needs before it is reference-grade (two verifications, per STATUS.md)."
+  ],
+  "context": {
+    "related_record_ids": [
+      "MMS-001-AVATAR-MEDIA-VERIFICATION-2026-11-27"
+    ]
+  },
+  "supersedes": null,
+  "issued_by": "Mira \u2014 muse-measured-skills verification run-003 (monthly sweep), 2026-12-26",
+  "issued_at": "2026-12-26T23:02:03-07:00",
+  "body_sha256": "87ef26d0b653b6653a3ecb00dddb0a061334cb92a2c779289a0bd03c8410c435"
+}
